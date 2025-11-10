@@ -1,0 +1,57 @@
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h3>➕ {% if editar %}Editar{% else %}Nuevo{% endif %} Tipo de Incidencia</h3>
+        </div>
+        <div class="card-body">
+            <!-- Mostrar mensajes -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre *</label>
+                            {{ form.nombre }}
+                            {% if form.nombre.errors %}
+                                <div class="text-danger small">{{ form.nombre.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo *</label>
+                            {{ form.tipo }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Valor *</label>
+                            {{ form.tipo_valor }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            {{ form.descripcion }}
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            {{ form.afecta_sueldo }}
+                            <label class="form-check-label">Afecta el sueldo</label>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success">💾 {% if editar %}Actualizar{% else %}Guardar{% endif %} Tipo</button>
+                <a href="{% url 'lista_tipos_incidencia' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

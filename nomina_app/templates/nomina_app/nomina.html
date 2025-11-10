@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card mb-4" style="background-color: #ffcccc; border: 5px solid red;">
+        <div class="card-header bg-primary text-white">
+            <h1 class="h3 mb-0">🚨 NÓMINA CALCULADA - VERSIÓN DE PRUEBA 🚨</h1>
+        </div>
+        <div class="card-body">
+            <h2 class="h5 mb-3" style="color: blue;">Seleccionar Periodo:</h2>
+            
+            <!-- Filtros con colores llamativos -->
+            <div class="row mb-4" style="background-color: #ccffcc; padding: 15px; border: 3px solid green;">
+                <div class="col-md-4">
+                    <label for="department" class="form-label" style="color: purple; font-weight: bold;">Departamento:</label>
+                    <select id="department" class="form-select" style="border: 2px solid orange;">
+                        <option>Todos los departamentos</option>
+                        <option>Finanzas</option>
+                        <option>Recursos Humanos</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="position" class="form-label" style="color: purple; font-weight: bold;">Puesto:</label>
+                    <select id="position" class="form-select" style="border: 2px solid orange;">
+                        <option>Todos los puestos</option>
+                        <option>Analista</option>
+                        <option>Gerente</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-warning w-100" style="font-weight: bold; font-size: 18px;">ACTUALIZAR PRUEBA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla con cambios extremadamente visibles -->
+    <div class="card mb-4" style="background-color: #ffffcc; border: 5px solid blue;">
+        <div class="card-header bg-success text-white">
+            <h2 class="h5 mb-0">📊 DETALLE DE NÓMINA - VISTA DE PRUEBA</h2>
+        </div>
+        <div class="card-body">
+            <div class="text-center fw-bold fs-4 mb-3 p-3" style="background-color: #ff9900; color: white;">
+                ⚠️ QUINCENA Q18 - ESTO ES UNA PRUEBA ⚠️
+            </div>
+
+            <!-- Tabla simple con estilos inline extremos -->
+            <div style="overflow-x: auto; border: 10px solid purple; padding: 10px; background-color: #e6f7ff;">
+                <table style="width: 100%; min-width: 1500px; border-collapse: collapse; background-color: white;">
+                    <thead style="background-color: #ff66b2; color: white;">
+                        <tr>
+                            <th style="width: 100px; padding: 15px; border: 3px solid black; font-size: 16px;">ID</th>
+                            <th style="width: 200px; padding: 15px; border: 3px solid black; font-size: 16px;">NOMBRE</th>
+                            <th style="width: 150px; padding: 15px; border: 3px solid black; font-size: 16px;">PUESTO</th>
+                            <th style="width: 150px; padding: 15px; border: 3px solid black; font-size: 16px;">DEPARTAMENTO</th>
+                            <th style="width: 120px; padding: 15px; border: 3px solid black; font-size: 16px;">SUELDO DIARIO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background-color: #ccffcc;">
+                            <td style="padding: 12px; border: 2px solid red; font-weight: bold; color: blue;">0016307</td>
+                            <td style="padding: 12px; border: 2px solid red; font-weight: bold;">AGUILAR RIVERA JOSÉ</td>
+                            <td style="padding: 12px; border: 2px solid red;">ANALISTA FINANCIERO</td>
+                            <td style="padding: 12px; border: 2px solid red;">FINANZAS</td>
+                            <td style="padding: 12px; border: 2px solid red; text-align: right; color: green;">$278.80</td>
+                        </tr>
+                        <tr style="background-color: #ffcccc;">
+                            <td style="padding: 12px; border: 2px solid red; font-weight: bold; color: blue;">0016308</td>
+                            <td style="padding: 12px; border: 2px solid red; font-weight: bold;">GARCÍA RUIZ MARÍA</td>
+                            <td style="padding: 12px; border: 2px solid red;">ASISTENTE ADMINISTRATIVO</td>
+                            <td style="padding: 12px; border: 2px solid red;">RECURSOS HUMANOS</td>
+                            <td style="padding: 12px; border: 2px solid red; text-align: right; color: green;">$245.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mensaje de confirmación -->
+            <div class="mt-3 p-3 text-center" style="background-color: #00ff00; border: 3px dashed red;">
+                <h3 style="color: #ff0000; margin: 0;">🎯 ¿PUEDES VER ESTE MENSAJE? 🎯</h3>
+                <p style="color: #0000ff; font-weight: bold; margin: 10px 0 0 0;">
+                    Si ves este mensaje con fondo verde y texto rojo/azul, entonces el archivo se está cargando correctamente.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas con colores llamativos -->
+    <div class="card" style="background-color: #ffccff; border: 5px solid green;">
+        <div class="card-header bg-info text-white">
+            <h2 class="h5 mb-0">📈 ESTADÍSTICAS - VISTA DE PRUEBA</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center" style="background-color: #ffff99; border: 3px solid orange;">
+                        <div class="card-body">
+                            <h3 class="card-title text-danger">2</h3>
+                            <p class="card-text text-primary fw-bold">Total Empleados</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center" style="background-color: #99ff99; border: 3px solid blue;">
+                        <div class="card-body">
+                            <h3 class="card-title text-danger">$7,410.10</h3>
+                            <p class="card-text text-primary fw-bold">Total Nómina</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card text-center" style="background-color: #99ccff; border: 3px solid red;">
+                        <div class="card-body">
+                            <h3 class="card-title text-danger">QNA Q18</h3>
+                            <p class="card-text text-primary fw-bold">Periodo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS adicional para forzar cambios -->
+<style>
+    /* Reset agresivo */
+    .main-content * {
+        box-sizing: border-box !important;
+    }
+    
+    /* Fuerza colores de fondo */
+    body {
+        background-color: #f0f0f0 !important;
+    }
+    
+    /* Hace la tabla más visible */
+    table {
+        border: 5px solid #000000 !important;
+    }
+    
+    th, td {
+        border: 2px solid #333333 !important;
+        padding: 10px !important;
+    }
+</style>
+
+<script>
+    // JavaScript para mostrar alerta de confirmación
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log("🚨 PRUEBA: El archivo nomina.html se cargó correctamente");
+        alert("¡PRUEBA EXITOSA! El archivo nomina.html se está ejecutando. Revisa la página para ver los cambios de colores.");
+    });
+</script>
+{% endblock %}

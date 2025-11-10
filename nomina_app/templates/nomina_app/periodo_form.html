@@ -1,0 +1,121 @@
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Nuevo Periodo</h4>
+                </div>
+                <div class="card-body">
+                    <!-- MOSTRAR ERRORES DEL FORMULARIO -->
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Errores en el formulario:</strong>
+                        <ul>
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" id="periodoForm">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Empresa *</label>
+                                    {{ form.empresa }}
+                                    {% if form.empresa.errors %}
+                                    <div class="text-danger">{{ form.empresa.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Número *</label>
+                                    {{ form.numero }}
+                                    {% if form.numero.errors %}
+                                    <div class="text-danger">{{ form.numero.errors }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Tipo *</label>
+                                    {{ form.tipo }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Fecha Pago *</label>
+                                    {{ form.fecha_pago }}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Fecha Inicio *</label>
+                                    {{ form.fecha_inicio }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Fecha Fin *</label>
+                                    {{ form.fecha_fin }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Estado</label>
+                                    <div class="form-check mt-2">
+                                        {{ form.activo }}
+                                        <label class="form-check-label" for="{{ form.activo.id_for_label }}">
+                                            Periodo Activo
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        {{ form.cerrado }}
+                                        <label class="form-check-label" for="{{ form.cerrado.id_for_label }}">
+                                            Periodo Cerrado
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'lista_periodos' %}" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                Guardar Periodo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript para validación adicional -->
+<script>
+document.getElementById('periodoForm').addEventListener('submit', function(e) {
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Guardando...';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,156 @@
+
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">
+                {% if editar %}
+                    ✏️ Editar Empleado
+                {% else %}
+                    ➕ Nuevo Empleado
+                {% endif %}
+            </h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="border-bottom pb-2">Información Personal</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Número de Empleado *</label>
+                            {{ form.numero_empleado }}
+                            {% if form.numero_empleado.errors %}
+                                <div class="text-danger">{{ form.numero_empleado.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo *</label>
+                            {{ form.nombre }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">RFC</label>
+                                    {{ form.rfc }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">CURP</label>
+                                    {{ form.curp }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">NSS</label>
+                            {{ form.nss }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h5 class="border-bottom pb-2">Información Laboral</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Empresa</label>
+                                    {{ form.empresa }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Departamento</label>
+                                    {{ form.departamento }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Puesto</label>
+                                    {{ form.puesto }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Departamento</label>
+                                    {{ form.departamento }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Sueldo Diario *</label>
+                                    {{ form.sueldo_diario }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">SDI *</label>
+                                    {{ form.sdi }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de Alta</label>
+                            {{ form.fecha_alta }}
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            {{ form.activo }}
+                            <label class="form-check-label">Empleado Activo</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <h5 class="border-bottom pb-2">Información Bancaria</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Banco</label>
+                                    {{ form.banco }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">CLABE Interbancaria</label>
+                                    {{ form.clabe }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Número de Cuenta</label>
+                                    {{ form.cuenta }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        💾 Guardar Empleado
+                    </button>
+                    <a href="{% url 'lista_empleados' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

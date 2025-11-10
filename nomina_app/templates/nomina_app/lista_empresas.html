@@ -1,0 +1,59 @@
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Catálogo de Empresas</h2>
+        <a href="{% url 'nueva_empresa' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Nueva Empresa
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            {% if empresas %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>RFC</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for empresa in empresas %}
+                        <tr>
+                            <td>{{ empresa.nombre }}</td>
+                            <td>{{ empresa.rfc|default:"-" }}</td>
+                            <td>{{ empresa.telefono|default:"-" }}</td>
+                            <td>
+                                <span class="badge {% if empresa.activa %}bg-success{% else %}bg-danger{% endif %}">
+                                    {{ empresa.activa|yesno:"Activa,Inactiva" }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'editar_empresa' empresa.id %}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i> Editar
+                                </a>
+                                <a href="{% url 'eliminar_empresa' empresa.id %}" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-trash"></i> Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-4">
+                <p class="text-muted">No hay empresas registradas</p>
+                <a href="{% url 'nueva_empresa' %}" class="btn btn-primary">Agregar primera empresa</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h3 class="card-title">🗑️ Confirmar Eliminación</h3>
+        </div>
+        <div class="card-body text-center">
+            {% if tiene_dependencias %}
+                <div class="alert alert-warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> No se puede eliminar</h4>
+                    <p class="lead"><strong>{{ objeto }}</strong></p>
+                    <p>Este {{ tipo }} no se puede eliminar porque tiene elementos asociados.</p>
+                    
+                    {% if tipo == 'empresa' %}
+                        <p>La empresa se marcará como inactiva en lugar de eliminarse.</p>
+                    {% elif tipo == 'tipo de incidencia' %}
+                        <p>Existen incidencias asignadas a este tipo.</p>
+                    {% elif tipo == 'empleado' %}
+                        <p>El empleado tiene incidencias asignadas.</p>
+                    {% endif %}
+                </div>
+                
+                {% if tipo == 'empresa' %}
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-warning btn-lg">
+                        <i class="fas fa-eye-slash"></i> Marcar como Inactiva
+                    </button>
+                    <a href="{% url 'lista_empresas' %}" class="btn btn-secondary btn-lg">Cancelar</a>
+                </form>
+                {% else %}
+                <a href="
+                    {% if tipo == 'empleado' %}{% url 'lista_empleados' %}
+                    {% elif tipo == 'tipo de incidencia' %}{% url 'lista_tipos_incidencia' %}
+                    {% elif tipo == 'incidencia' %}{% url 'lista_incidencias' %}
+                    {% else %}{% url 'inicio' %}{% endif %}" 
+                   class="btn btn-primary btn-lg">
+                    Volver
+                </a>
+                {% endif %}
+                
+            {% else %}
+                <div class="alert alert-warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> ¿Estás seguro de que quieres eliminar este {{ tipo }}?</h4>
+                    <p class="lead"><strong>{{ objeto }}</strong></p>
+                    <p>Esta acción no se puede deshacer.</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="fas fa-trash"></i> Sí, Eliminar
+                    </button>
+                    <a href="
+                        {% if tipo == 'empleado' %}{% url 'lista_empleados' %}
+                        {% elif tipo == 'empresa' %}{% url 'lista_empresas' %}
+                        {% elif tipo == 'tipo de incidencia' %}{% url 'lista_tipos_incidencia' %}
+                        {% elif tipo == 'incidencia' %}{% url 'lista_incidencias' %}
+                        {% else %}{% url 'inicio' %}{% endif %}" 
+                       class="btn btn-secondary btn-lg">
+                        <i class="fas fa-times"></i> Cancelar
+                    </a>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

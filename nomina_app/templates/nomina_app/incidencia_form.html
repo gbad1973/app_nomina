@@ -1,0 +1,72 @@
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <h3>🔗 Asignar Incidencia</h3>
+        </div>
+
+        <div class="card-body">
+            <!-- Filtro de Empresa -->
+            <form method="get" class="mb-4">
+                <label class="form-label">Empresa *</label>
+                <select name="empresa" class="form-control" onchange="this.form.submit()">
+                    <option value="">Seleccione una empresa</option>
+                    {% for e in empresas %}
+                        <option value="{{ e.id }}" {% if e.id|stringformat:'s' == empresa_id|stringformat:'s' %}selected{% endif %}>
+                            {{ e.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if empresa_id %}
+                <!-- Formulario de Incidencia -->
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Empleado *</label>
+                                {{ form.empleado }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tipo de Incidencia *</label>
+                                {{ form.tipo_incidencia }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Periodo *</label>
+                                {{ form.periodo }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Fecha *</label>
+                                {{ form.fecha }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Valor *</label>
+                                {{ form.valor }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Observaciones</label>
+                        {{ form.observaciones }}
+                    </div>
+
+                    <button type="submit" class="btn btn-success">💾 Guardar Incidencia</button>
+                    <a href="{% url 'lista_incidencias' %}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            {% else %}
+                <div class="alert alert-info">
+                    Selecciona primero una empresa para poder registrar la incidencia.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

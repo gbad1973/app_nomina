@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Nómina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f8; font-family: 'Segoe UI', sans-serif; }
+        .sidebar { width: 240px; height: 100vh; background: #2c3e50; position: fixed; top: 0; left: 0; color: white; }
+        .sidebar h3 { text-align: center; margin-top: 20px; font-size: 1.4rem; }
+        .sidebar a { color: white; text-decoration: none; padding: 15px 20px; display: block; transition: 0.3s; border-left: 4px solid transparent; }
+        .sidebar a:hover, .sidebar a.active { background: #34495e; border-left: 4px solid #1abc9c; }
+        .main-content { margin-left: 240px; padding: 30px; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h3 class="text-center mt-3">💼 Nómina</h3>
+        <a href="{% url 'inicio' %}" class="active">🏠 Inicio</a>
+        <a href="{% url 'lista_empleados' %}">👨‍💼 Empleados</a>
+        <a href="{% url 'lista_tipos_incidencia' %}">📋 Catálogo Incidencias</a>
+        <a href="{% url 'lista_periodos' %}">📅 Periodos</a>
+        <a href="{% url 'lista_incidencias' %}">🔗 Asignar Incidencias</a>
+        <!-- NUEVO ENLACE PARA NÓMINA -->
+        <a href="{% url 'nomina_personalizable' %}">💰 Calcular Nómina</a>
+    </div>
+
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

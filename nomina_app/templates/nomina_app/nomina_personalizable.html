@@ -1,0 +1,219 @@
+{% extends 'nomina_app/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!--    modificacion reciente.    -->
+
+
+
+
+
+<!--             aqui termina.      -->
+
+<style>
+.texto-izquierda {
+    text-align: left !important;
+}
+</style>
+
+
+
+<div class="container-fluid mt-3">
+
+    <!-- 🔹 Encabezado principal -->
+    <div class="card shadow-sm border-primary mb-3">
+        <div class="card shadow-sm border-primary mb-3">
+            <div class="card-body text-center py-3" style="background-color:#516dadf5; border-radius:10px;">
+                 <h2 class="fw-bold text-white mb-1" style="font-size: 1.9rem;">Cálculo de Nómina</h2>
+                <small class="text-light">Consulta y valida las percepciones y deducciones por periodo</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Filtros -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body py-2">
+            <form id="filtrosForm" class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold mb-1">Empresa</label>
+                    <select id="empresaSelect" class="form-select form-select-sm">
+                        <option value="">Seleccione una empresa...</option>
+                        {% for empresa in empresas %}
+                        <option value="{{ empresa.id }}">{{ empresa.nombre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold mb-1">Periodo</label>
+                    <select id="periodoSelect" class="form-select form-select-sm">
+                        {% for q in quincenas %}
+                        <option value="{{ q }}">{{ q }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4 text-end">
+                    <button type="button" id="btnCargarNomina" class="btn btn-sm btn-primary px-4">
+                        <i class="bi bi-calculator"></i> Calcular Nómina
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 🔹 Tabla -->
+    <div class="card shadow-sm">
+        <div class="card-body p-2">
+            <h6 class="fw-bold mb-2 text-secondary">Detalle de Nómina</h6>
+            <div class="table-responsive" style="max-height:70vh; overflow:auto;">
+                <table class="table table-sm table-striped table-hover align-middle text-center compact-table" id="tablaNomina" style="font-size:0.8rem;">
+                    <thead class="table-light sticky-top">
+                        <tr>
+                            <th rowspan="2">#</th>
+                            <th rowspan="2">Empleado</th>
+                            <th rowspan="2">Puesto</th>
+                            <th rowspan="2">Departamento</th>
+                            <th colspan="4" class="table-success">PERCEPCIONES</th>
+                            <th colspan="6" class="table-danger">DEDUCCIONES</th>
+                            <th rowspan="2">NETO</th>
+                        </tr>
+                        <tr>
+                            <!-- 🔹 Percepciones -->
+                            <th>Sueldo Base</th>
+                            <th>Bonos</th>
+                            <th>Comisiones</th>
+                            <th>Total Perc.</th>
+
+                            <!-- 🔹 Deducciones -->
+                            <th>ISR</th>
+                            <th>IMSS</th>
+                            <th>INFONAVIT</th>
+                            <th>Préstamos</th>
+                            <th>Faltas</th>
+                            <th>Total Ded.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaNominaBody">
+                        <tr>
+                            <td colspan="15" class="text-center text-muted py-2">
+                                Seleccione empresa y periodo, luego presione <b>Calcular Nómina</b>.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 🔹 Totales Generales -->
+            <div id="totalesContainer" class="mt-3 text-end">
+                <div class="border-top pt-2">
+                    <h6 class="mb-0"><b>Total General:</b> <span id="totalGeneral" class="text-primary fw-bold">$0.00</span></h6>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔹 Estadísticas -->
+    <div class="row mt-3 g-2">
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm small-card">
+                <div class="card-body text-center py-2">
+                    <h6 class="text-success fw-bold mb-1">TOTAL PERCEPCIONES</h6>
+                    <h5 id="totalPercepciones" class="fw-bold mb-0">$0.00</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-danger shadow-sm small-card">
+                <div class="card-body text-center py-2">
+                    <h6 class="text-danger fw-bold mb-1">TOTAL DEDUCCIONES</h6>
+                    <h5 id="totalDeducciones" class="fw-bold text-danger mb-0">$0.00</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-primary shadow-sm small-card">
+                <div class="card-body text-center py-2">
+                    <h6 class="text-primary fw-bold mb-1">TOTAL NETO</h6>
+                    <h5 id="totalNeto" class="fw-bold text-primary mb-0">$0.00</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- *************************.  🔹 JS     **********************************************************-->
+<script>
+document.getElementById('btnCargarNomina').addEventListener('click', cargarNomina);
+
+async function cargarNomina() {
+    const empresaId = document.getElementById('empresaSelect').value;
+    const periodo = document.getElementById('periodoSelect').value;
+    const tbody = document.getElementById('tablaNominaBody');
+    const totalPercepciones = document.getElementById('totalPercepciones');
+    const totalDeducciones = document.getElementById('totalDeducciones');
+    const totalNeto = document.getElementById('totalNeto');
+    const totalGeneral = document.getElementById('totalGeneral');
+
+    if (!empresaId || !periodo) {
+        alert("Seleccione una empresa y un periodo antes de calcular la nómina.");
+        return;
+    }
+
+    tbody.innerHTML = '<tr><td colspan="15" class="text-center text-muted py-2">Cargando datos...</td></tr>';
+
+    try {
+        const response = await fetch(`/api/nomina-data/?empresa_id=${empresaId}&periodo=${periodo}`);
+        const data = await response.json();
+
+        // 🔹 Validación de respuesta segura
+        if (!data || data.success === false || !Array.isArray(data.datos)) {
+            console.error("❌ Error en los datos:", data);
+            tbody.innerHTML = '<tr><td colspan="15" class="text-danger py-2">Error al cargar los datos de la nómina.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = "";
+        let totalP = 0, totalD = 0, totalN = 0;
+
+        data.datos.forEach((d, i) => {
+            const row = `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td class="texto-izquierda">${d.nombre}</td>
+                    <td class="texto-izquierda">${d.puesto}</td>
+                    <td class="texto-izquierda">${d.departamento}</td>
+                    <td>$${d.sueldo_base.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${d.bonos.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${d.comisiones.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td class="fw-bold text-success">$${d.total_percepciones.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${d.isr.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${d.imss.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${d.infonavit.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${(d.incidencias?.PRESTAMO ? parseFloat(d.incidencias.PRESTAMO) : 0).toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td>$${(d.dias_falta * d.sueldo_diario).toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td class="fw-bold text-danger">$${d.total_deducciones.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                    <td class="fw-bold text-primary">$${d.neto_pagar.toLocaleString("es-MX", { minimumFractionDigits: 2 })}</td>
+                </tr>`;
+
+            tbody.insertAdjacentHTML("beforeend", row);
+            totalP += d.total_percepciones;
+            totalD += d.total_deducciones;
+            totalN += d.neto_pagar;
+        });
+
+        totalPercepciones.innerText = `$${totalP.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`;
+        totalDeducciones.innerText = `$${totalD.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`;
+        totalNeto.innerText = `$${totalN.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`;
+        totalGeneral.innerText = `$${totalN.toLocaleString("es-MX", { minimumFractionDigits: 2 })}`;
+
+    } catch (err) {
+        console.error("❌ Error cargando nómina:", err);
+        tbody.innerHTML = '<tr><td colspan="15" class="text-danger py-2">Error al conectar con el servidor.</td></tr>';
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1>NÓMINA - VERSIÓN MUY SIMPLE</h1>
+    
+    <!-- Tabla extremadamente simple -->
+    <table border="1" cellpadding="5" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+        <thead style="background-color: #f0f0f0;">
+            <tr>
+                <th width="80">ID</th>
+                <th width="180">Nombre Empleado</th>
+                <th width="150">Puesto</th>
+                <th width="120">Departamento</th>
+                <th width="100">Sueldo Diario</th>
+                <th width="70">Días</th>
+                <th width="100">Sueldo Base</th>
+                <th width="90">Horas Extra</th>
+                <th width="80">Bono</th>
+                <th width="100">Comisiones</th>
+                <th width="110">Percepciones</th>
+                <th width="70">Faltas</th>
+                <th width="80">ISR</th>
+                <th width="80">IMSS</th>
+                <th width="90">Infonavit</th>
+                <th width="110">Deducciones</th>
+                <th width="100">Neto</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for empleado in empleados %}
+            <tr>
+                <td>{{ empleado.id }}</td>
+                <td>{{ empleado.nombre }}</td>
+                <td>{{ empleado.puesto }}</td>
+                <td>{{ empleado.departamento }}</td>
+                <td align="right">${{ empleado.sueldo_diario }}</td>
+                <td align="center">{{ empleado.dias }}</td>
+                <td align="right">${{ empleado.sueldo_base }}</td>
+                <td align="right">${{ empleado.horas_extra }}</td>
+                <td align="right">${{ empleado.bono }}</td>
+                <td align="right">${{ empleado.comisiones }}</td>
+                <td align="right">${{ empleado.percepciones }}</td>
+                <td align="center">{{ empleado.faltas }}</td>
+                <td align="right">${{ empleado.isr }}</td>
+                <td align="right">${{ empleado.imss }}</td>
+                <td align="right">${{ empleado.infonavit }}</td>
+                <td align="right">${{ empleado.deducciones }}</td>
+                <td align="right"><strong>${{ empleado.neto }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 20px; padding: 10px; background-color: #e0e0e0;">
+        <p><strong>¿Se ve esta tabla mejor organizada?</strong></p>
+        <p>Si se ve bien, entonces el problema es de CSS/estilos.</p>
+        <p>Si sigue viéndose amontonado, el problema es más grave.</p>
+    </div>
+</div>
+{% endblock %}

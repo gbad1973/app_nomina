@@ -1,0 +1,13 @@
+
+{% extends 'nomina_app/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Nueva Categoría</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'lista_categorias' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

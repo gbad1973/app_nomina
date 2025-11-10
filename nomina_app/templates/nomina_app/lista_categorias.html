@@ -1,0 +1,31 @@
+
+{% extends 'nomina_app/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Categorías de Incidencias</h2>
+    <a href="{% url 'nueva_categoria' %}" class="btn btn-success mb-3">Nueva Categoría</a>
+
+    {% if categorias %}
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categorias %}
+                <tr>
+                    <td>{{ cat.id }}</td>
+                    <td>{{ cat.nombre }}</td>
+                    <td>{{ cat.descripcion }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay categorías registradas.</p>
+    {% endif %}
+</div>
+{% endblock %}

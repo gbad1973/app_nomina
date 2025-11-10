@@ -1,0 +1,108 @@
+{% extends 'nomina_app/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Panel de Control - Sistema de Nómina</h2>
+    
+    <!-- Información del periodo actual -->
+    {% if periodo_actual %}
+    <div class="alert alert-info mb-4">
+        <strong>Periodo actual:</strong> {{ periodo_actual }}
+    </div>
+    {% endif %}
+    
+    <div class="row g-4">
+        <!-- NUEVA TARJETA PARA EMPRESAS -->
+        <div class="col-md-3">
+            <div class="card text-center bg-secondary text-white">
+                <div class="card-body">
+                    <h5>🏢 Empresas Activas</h5>
+                    <p class="display-6">{{ total_empresas }}</p>
+                    <a href="{% url 'lista_empresas' %}" class="btn btn-light btn-sm">Ver Catálogo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white">
+                <div class="card-body">
+                    <h5>👨‍💼 Empleados Activos</h5>
+                    <p class="display-6">{{ total_empleados }}</p>
+                    <a href="{% url 'lista_empleados' %}" class="btn btn-light btn-sm">Ver Lista</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h5>📋 Tipos de Incidencia</h5>
+                    <p class="display-6">{{ total_tipos_incidencia }}</p>
+                    <a href="{% url 'lista_tipos_incidencia' %}" class="btn btn-light btn-sm">Ver Catálogo</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-warning text-white">
+                <div class="card-body">
+                    <h5>📅 Periodos</h5>
+                    <p class="display-6">{{ total_periodos }}</p>
+                    <a href="{% url 'lista_periodos' %}" class="btn btn-light btn-sm">Ver Periodos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white">
+                <div class="card-body">
+                    <h5>🔗 Incidencias Asignadas</h5>
+                    <p class="display-6">{{ total_incidencias }}</p>
+                    <a href="{% url 'lista_incidencias' %}" class="btn btn-light btn-sm">Ver Asignaciones</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NUEVO CARD PARA NÓMINA CON DATOS REALES -->
+        <div class="col-md-3">
+            <div class="card text-center bg-danger text-white">
+                <div class="card-body">
+                    <h5>💰 Nómina Estimada</h5>
+                    <p class="display-6">${{ total_nomina_estimada|floatformat:0 }}</p>
+                    <a href="{% url 'nomina_personalizable' %}" class="btn btn-light btn-sm">Calcular Nómina</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE ACCESOS RÁPIDOS -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">🚀 Accesos Rápidos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'nueva_empresa' %}" class="btn btn-outline-secondary">
+                            🏢 Nueva Empresa
+                        </a>
+                        <a href="{% url 'nuevo_empleado' %}" class="btn btn-outline-primary">
+                            👥 Nuevo Empleado
+                        </a>
+                        <a href="{% url 'nuevo_tipo_incidencia' %}" class="btn btn-outline-success">
+                            📝 Nuevo Tipo Incidencia
+                        </a>
+                        <a href="{% url 'nueva_incidencia' %}" class="btn btn-outline-warning">
+                            🔗 Asignar Incidencia
+                        </a>
+                        <a href="{% url 'nuevo_periodo' %}" class="btn btn-outline-info">
+                            📅 Nuevo Periodo
+                        </a>
+                        <a href="{% url 'nomina_personalizable' %}" class="btn btn-outline-danger">
+                            💰 Calcular Nómina
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
